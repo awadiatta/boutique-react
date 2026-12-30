@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+Awa diatta 
+L2 IAGE/G3
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+-boutique React
 
-Currently, two official plugins are available:
+Une mini-boutique réalisée avec React et TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+ Fonctionnalités
 
-## React Compiler
+ Catalogue de produits
+ Recherche
+ Filtre par catégorie
+ Panier
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+npm install
+npm.run dev
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Ouvrez ensuite l'adresse affichée dans le terminal.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+ Comparaison des deux ateliers
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+ Combien de fois écrivait-on afficherPanier() ou afficherCatalogue() ?
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+ Atelier  Utilisation 
 
-```
+ Atelier 1 afficherPanier() appelée 3 fois, afficherCatalogue()appelée 1 fois, et afficherCatalogue donnée à 2 écouteurs d'événements 
+ Atelier 2  Aucune : quand l'état change, React met l'écran à jour 
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+types.ts, catalogue.ts, outils.ts et panier.ts. Ils contiennent seulement des données et des calculs en TypeScript, sans manipuler la page.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+ Un avantage et une limite de React
 
-```
+Avantage :l'écran se met à jour quand l'état change, sans appeler soi-même les fonctions d'affichage.
+Limite :il faut apprendre de nouvelles notions (composants, état, props), ce qui peut être lourd pour une très petite page.
